@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hoang Nhu Quynh — Career Fitness Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF5EE;
+    --cream-dark: #F0E8DC;
+    --sage: #6B8F71;
+    --sage-light: #E4EEE6;
+    --sage-mid: #A3BFA8;
+    --terra: #C47B5A;
+    --terra-light: #F5E5DC;
+    --terra-mid: #D9A088;
+    --charcoal: #2C2C2C;
+    --charcoal-mid: #555;
+    --charcoal-light: #888;
+    --white: #FFFFFF;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--charcoal);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,245,238,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--cream-dark);
+    padding: 0 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo { font-family: var(--font-display); font-size: 15px; letter-spacing: 0.04em; color: var(--charcoal); text-decoration: none; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--charcoal-light); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--terra); }
+
+  /* SECTIONS */
+  section { padding: 100px 0; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+  .container-narrow { max-width: 780px; margin: 0 auto; padding: 0 48px; }
+
+  /* TAGS */
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 20px; border: 1px solid currentColor;
+  }
+  .tag-sage { color: var(--sage); border-color: var(--sage-mid); background: var(--sage-light); }
+  .tag-terra { color: var(--terra); border-color: var(--terra-mid); background: var(--terra-light); }
+  .tag-dark { color: var(--charcoal-mid); border-color: #ccc; background: #f5f5f5; }
+
+  /* SECTION LABELS */
+  .section-eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--terra);
+    margin-bottom: 16px; display: block;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 700; line-height: 1.15;
+    color: var(--charcoal); margin-bottom: 24px;
+  }
+  .section-title em { font-style: italic; color: var(--sage); }
+  .section-subtitle { font-size: 17px; color: var(--charcoal-mid); max-width: 600px; line-height: 1.75; }
+
+  /* DIVIDER */
+  .divider { width: 48px; height: 3px; background: var(--terra); border-radius: 2px; margin: 24px 0; }
+
+  /* ============================
+     HERO
+  ============================= */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding-top: 60px;
+    background: var(--cream);
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-circle {
+    position: absolute; border-radius: 50%;
+    opacity: 0.18; pointer-events: none;
+  }
+  .hero-bg-circle:nth-child(1) {
+    width: 500px; height: 500px;
+    background: var(--sage);
+    top: -150px; right: -100px;
+  }
+  .hero-bg-circle:nth-child(2) {
+    width: 300px; height: 300px;
+    background: var(--terra);
+    bottom: 50px; left: -80px;
+  }
+  .hero-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+    width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 48px;
+  }
+  .hero-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--terra);
+    margin-bottom: 24px;
+  }
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 6vw, 76px);
+    font-weight: 700; line-height: 1.05;
+    color: var(--charcoal); margin-bottom: 8px;
+  }
+  .hero-name-sub {
+    font-family: var(--font-display);
+    font-size: clamp(16px, 2vw, 22px);
+    font-style: italic; color: var(--terra);
+    margin-bottom: 32px;
+  }
+  .hero-quote {
+    font-size: 16px; color: var(--charcoal-mid);
+    line-height: 1.8; border-left: 3px solid var(--sage);
+    padding-left: 20px; margin-bottom: 40px;
+    font-style: italic;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--charcoal); color: var(--white);
+    padding: 14px 28px; border-radius: 4px;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.06em;
+    text-decoration: none; transition: background 0.2s;
+  }
+  .hero-cta:hover { background: var(--terra); }
+  .hero-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .hero-stat {
+    background: var(--white); border-radius: 12px;
+    padding: 24px; box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    border: 1px solid var(--cream-dark);
+  }
+  .hero-stat-num {
+    font-family: var(--font-display); font-size: 36px; font-weight: 700;
+    color: var(--charcoal); line-height: 1;
+  }
+  .hero-stat-num span { font-size: 18px; color: var(--terra); }
+  .hero-stat-label { font-size: 13px; color: var(--charcoal-light); margin-top: 6px; }
+
+  /* ============================
+     PART 1 — KNOWING MYSELF
+  ============================= */
+  #knowing-myself { background: var(--white); }
+  .vips-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 24px; margin: 48px 0;
+  }
+  .vips-card {
+    background: var(--cream); border-radius: 12px;
+    padding: 28px; border: 1px solid var(--cream-dark);
+    position: relative; overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .vips-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+  .vips-card-letter {
+    font-family: var(--font-display); font-size: 64px; font-weight: 700;
+    opacity: 0.07; position: absolute; bottom: -8px; right: 12px;
+    line-height: 1; color: var(--charcoal);
+  }
+  .vips-card-icon { font-size: 28px; margin-bottom: 12px; }
+  .vips-card-title {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--terra); margin-bottom: 10px;
+  }
+  .vips-card-text { font-size: 14px; color: var(--charcoal-mid); line-height: 1.65; }
+
+  /* Evidence */
+  .evidence-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px; margin-top: 40px;
+  }
+  .evidence-card {
+    background: var(--cream); border-radius: 10px;
+    padding: 24px; border-left: 4px solid var(--sage);
+    transition: border-color 0.2s;
+  }
+  .evidence-card:hover { border-left-color: var(--terra); }
+  .evidence-card-meta { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--charcoal-light); margin-bottom: 8px; }
+  .evidence-card-title { font-family: var(--font-display); font-size: 17px; font-weight: 600; color: var(--charcoal); margin-bottom: 8px; }
+  .evidence-card-text { font-size: 13px; color: var(--charcoal-mid); line-height: 1.6; }
+  .evidence-card-stat { margin-top: 12px; font-size: 22px; font-weight: 700; color: var(--terra); font-family: var(--font-display); }
+  .evidence-card-stat-label { font-size: 12px; color: var(--charcoal-light); }
+
+  /* Skills */
+  .skills-section { margin-top: 60px; }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+  .skill-item {}
+  .skill-header { display: flex; justify-content: space-between; margin-bottom: 8px; }
+  .skill-name { font-size: 13px; font-weight: 500; color: var(--charcoal); }
+  .skill-score { font-size: 12px; color: var(--charcoal-light); }
+  .skill-bar { height: 6px; background: var(--cream-dark); border-radius: 3px; overflow: hidden; }
+  .skill-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--sage), var(--sage-mid)); transition: width 1s ease; }
+
+  /* Personality */
+  .personality-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px; }
+  .personality-card {
+    background: var(--cream); border-radius: 14px;
+    padding: 32px; border: 1px solid var(--cream-dark);
+  }
+  .personality-type {
+    font-family: var(--font-display); font-size: 52px; font-weight: 700;
+    color: var(--charcoal); letter-spacing: -2px; margin-bottom: 6px;
+  }
+  .personality-type span { color: var(--terra); }
+  .personality-label { font-size: 13px; color: var(--charcoal-light); margin-bottom: 20px; letter-spacing: 0.04em; }
+  .personality-traits { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .trait { background: var(--white); border-radius: 8px; padding: 12px 14px; }
+  .trait-letter { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--sage); }
+  .trait-name { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--terra); }
+  .trait-desc { font-size: 12px; color: var(--charcoal-mid); margin-top: 4px; line-height: 1.5; }
+
+  /* Reflection box */
+  .reflection-box {
+    background: var(--sage-light); border-radius: 12px;
+    padding: 32px 36px; margin-top: 60px;
+    border-left: 4px solid var(--sage);
+    position: relative;
+  }
+  .reflection-box::before {
+    content: '"'; font-family: var(--font-display); font-size: 100px;
+    color: var(--sage-mid); position: absolute; top: -16px; left: 24px;
+    line-height: 1; opacity: 0.4;
+  }
+  .reflection-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--sage); margin-bottom: 12px; padding-top: 20px;
+  }
+  .reflection-text { font-size: 15px; color: var(--charcoal-mid); line-height: 1.85; font-style: italic; }
+  .reflection-text strong { font-style: normal; color: var(--charcoal); }
+
+  /* ============================
+     PART 2 — KNOWING THE WORLD
+  ============================= */
+  #knowing-world { background: var(--cream); }
+  .ic-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin: 40px 0; }
+  .ic-stat {
+    background: var(--charcoal); color: var(--white);
+    border-radius: 12px; padding: 32px; text-align: center;
+  }
+  .ic-stat:nth-child(2) { background: var(--sage); }
+  .ic-stat:nth-child(3) { background: var(--terra); }
+  .ic-stat-num { font-family: var(--font-display); font-size: 52px; font-weight: 700; line-height: 1; }
+  .ic-stat-label { font-size: 13px; opacity: 0.8; margin-top: 8px; line-height: 1.5; }
+  .ic-stat-source { font-size: 10px; opacity: 0.5; margin-top: 6px; letter-spacing: 0.06em; }
+
+  .trends-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 40px 0; }
+  .trend-card {
+    background: var(--white); border-radius: 10px;
+    padding: 24px; display: flex; gap: 16px;
+    border: 1px solid var(--cream-dark);
+    transition: box-shadow 0.2s;
+  }
+  .trend-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.07); }
+  .trend-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+  .trend-title { font-size: 14px; font-weight: 600; color: var(--charcoal); margin-bottom: 6px; }
+  .trend-text { font-size: 13px; color: var(--charcoal-mid); line-height: 1.6; }
+
+  .career-path { margin: 60px 0; }
+  .career-path-title { font-family: var(--font-display); font-size: 24px; font-weight: 600; margin-bottom: 32px; }
+  .path-steps { position: relative; padding-left: 40px; }
+  .path-steps::before {
+    content: ''; position: absolute; left: 11px; top: 0; bottom: 0;
+    width: 2px; background: linear-gradient(to bottom, var(--sage), var(--terra));
+    border-radius: 1px;
+  }
+  .path-step { position: relative; margin-bottom: 32px; }
+  .path-step::before {
+    content: ''; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--white); border: 3px solid var(--sage);
+    position: absolute; left: -40px; top: 2px;
+  }
+  .path-step.current::before { background: var(--terra); border-color: var(--terra); }
+  .path-time { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--charcoal-light); margin-bottom: 4px; }
+  .path-role { font-size: 16px; font-weight: 600; color: var(--charcoal); margin-bottom: 6px; }
+  .path-desc { font-size: 13px; color: var(--charcoal-mid); line-height: 1.6; margin-bottom: 10px; }
+
+  .fit-table {
+    width: 100%; border-collapse: collapse;
+    margin: 40px 0; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  }
+  .fit-table th {
+    background: var(--charcoal); color: var(--white);
+    padding: 14px 20px; text-align: left;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .fit-table td { padding: 14px 20px; border-bottom: 1px solid var(--cream-dark); font-size: 13px; background: var(--white); }
+  .fit-table tr:hover td { background: var(--cream); }
+  .fit-check { color: var(--sage); font-size: 16px; }
+  .fit-partial { color: var(--terra-mid); font-size: 16px; }
+  .fit-gap { color: #ccc; font-size: 16px; }
+  .fit-score {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--sage); color: var(--white);
+    border-radius: 20px; padding: 6px 18px;
+    font-size: 14px; font-weight: 700; font-family: var(--font-display);
+  }
+
+  /* ============================
+     PART 3 — TAKING ACTION
+  ============================= */
+  #taking-action { background: var(--white); }
+  .action-layout { display: grid; grid-template-columns: 3fr 2fr; gap: 60px; align-items: start; }
+  .resume-section { background: var(--cream); border-radius: 14px; padding: 36px; }
+  .resume-name { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--charcoal); }
+  .resume-tagline { font-size: 13px; color: var(--terra); font-weight: 500; margin-bottom: 24px; letter-spacing: 0.04em; }
+  .resume-h { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); margin: 20px 0 12px; }
+  .resume-item { margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--cream-dark); }
+  .resume-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .resume-item-header { display: flex; justify-content: space-between; align-items: baseline; }
+  .resume-item-title { font-size: 14px; font-weight: 600; color: var(--charcoal); }
+  .resume-item-date { font-size: 11px; color: var(--charcoal-light); }
+  .resume-item-sub { font-size: 12px; color: var(--terra); margin: 3px 0 6px; font-weight: 500; }
+  .resume-item-bullets { padding-left: 16px; }
+  .resume-item-bullets li { font-size: 12px; color: var(--charcoal-mid); line-height: 1.6; margin-bottom: 4px; }
+  .resume-certs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cert-badge {
+    background: var(--white); border: 1px solid var(--cream-dark);
+    border-radius: 6px; padding: 8px 12px;
+    font-size: 11px; font-weight: 600; color: var(--charcoal-mid);
+    display: flex; flex-direction: column;
+  }
+  .cert-badge-score { font-size: 16px; font-weight: 700; color: var(--sage); font-family: var(--font-display); }
+
+  .employer-card { background: var(--charcoal); color: var(--white); border-radius: 14px; padding: 32px; }
+  .employer-name { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+  .employer-sub { font-size: 12px; color: var(--terra-mid); margin-bottom: 20px; }
+  .employer-why { margin-top: 20px; }
+  .why-item { display: flex; gap: 12px; margin-bottom: 14px; }
+  .why-icon { font-size: 18px; flex-shrink: 0; }
+  .why-text { font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.6; }
+  .why-text strong { color: var(--white); }
+
+  .cover-letter-preview {
+    background: var(--cream); border-radius: 14px; padding: 32px; margin-top: 24px;
+    border-left: 4px solid var(--terra);
+  }
+  .cl-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terra); margin-bottom: 16px; }
+  .cl-text { font-size: 13px; color: var(--charcoal-mid); line-height: 1.8; }
+  .cl-text em { font-style: italic; color: var(--charcoal); }
+
+  /* ============================
+     PART 4 — REFLECTING & PLANNING
+  ============================= */
+  #reflecting-planning { background: var(--cream); }
+  .mindset-shifts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin: 40px 0; }
+  .shift-card {
+    background: var(--white); border-radius: 12px; padding: 28px;
+    border: 1px solid var(--cream-dark);
+    transition: transform 0.2s;
+  }
+  .shift-card:hover { transform: translateY(-3px); }
+  .shift-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--terra); color: var(--white);
+    font-family: var(--font-display); font-size: 18px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+  }
+  .shift-before { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--charcoal-light); margin-bottom: 4px; }
+  .shift-after { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sage); margin-bottom: 12px; }
+  .shift-title { font-family: var(--font-display); font-size: 17px; font-weight: 600; color: var(--charcoal); margin-bottom: 10px; }
+  .shift-text { font-size: 13px; color: var(--charcoal-mid); line-height: 1.65; }
+
+  .readiness-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 40px 0; }
+  .readiness-item { background: var(--white); border-radius: 10px; padding: 20px 24px; border: 1px solid var(--cream-dark); }
+  .readiness-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .readiness-name { font-size: 13px; font-weight: 600; color: var(--charcoal); }
+  .readiness-score { font-family: var(--font-display); font-size: 18px; font-weight: 700; }
+  .readiness-score.full { color: var(--sage); }
+  .readiness-score.partial { color: var(--terra); }
+  .readiness-score.gap { color: #ccc; }
+  .readiness-bar { height: 5px; background: var(--cream-dark); border-radius: 3px; overflow: hidden; }
+  .readiness-fill { height: 100%; border-radius: 3px; }
+  .fill-full { background: var(--sage); }
+  .fill-partial { background: var(--terra); }
+  .fill-gap { background: #ddd; }
+
+  .readiness-total {
+    background: var(--charcoal); color: var(--white);
+    border-radius: 12px; padding: 24px 32px; text-align: center; margin-top: 20px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .readiness-total-label { font-size: 14px; opacity: 0.7; }
+  .readiness-total-score { font-family: var(--font-display); font-size: 56px; font-weight: 700; color: var(--terra); line-height: 1; }
+  .readiness-total-sub { font-size: 12px; opacity: 0.5; margin-top: 4px; }
+
+  .roadmap { margin: 60px 0; }
+  .roadmap-title { font-family: var(--font-display); font-size: 24px; font-weight: 600; margin-bottom: 32px; }
+  .roadmap-items { display: grid; grid-template-columns: 1fr; gap: 0; }
+  .roadmap-item {
+    display: grid; grid-template-columns: 140px 1fr;
+    gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--cream-dark);
+    align-items: start;
+  }
+  .roadmap-item:last-child { border-bottom: none; }
+  .roadmap-time { font-size: 12px; font-weight: 600; color: var(--charcoal-light); letter-spacing: 0.04em; }
+  .roadmap-content-title { font-size: 15px; font-weight: 600; color: var(--charcoal); margin-bottom: 6px; }
+  .roadmap-content-text { font-size: 13px; color: var(--charcoal-mid); line-height: 1.65; }
+
+  .status-badge {
+    display: inline-block; font-size: 10px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 20px; margin-left: 10px;
+  }
+  .status-now { background: var(--sage-light); color: var(--sage); }
+  .status-next { background: var(--terra-light); color: var(--terra); }
+  .status-target { background: var(--charcoal); color: var(--white); }
+
+  /* ============================
+     SNAPSHOT / CLOSING
+  ============================= */
+  #closing {
+    background: var(--charcoal); padding: 100px 0;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  #closing::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(107,143,113,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(196,123,90,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .closing-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--terra); margin-bottom: 24px; }
+  .closing-quote {
+    font-family: var(--font-display); font-size: clamp(22px, 3vw, 34px);
+    font-weight: 600; font-style: italic; color: var(--white);
+    max-width: 780px; margin: 0 auto 32px; line-height: 1.45;
+  }
+  .closing-quote em { color: var(--terra); font-style: normal; }
+  .closing-name { font-size: 15px; color: rgba(255,255,255,0.5); }
+  .closing-name strong { color: rgba(255,255,255,0.85); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fadeup { animation: fadeUp 0.7s ease both; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+  .delay-4 { animation-delay: 0.4s; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero-inner, .action-layout, .vips-grid, .mindset-shifts, .ic-stats { grid-template-columns: 1fr; }
+    .evidence-grid, .skills-grid, .trends-grid, .personality-grid, .readiness-grid { grid-template-columns: 1fr; }
+    nav { padding: 0 20px; }
+    .container, .container-narrow { padding: 0 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Hoang Nhu Quynh</a>
+  <ul class="nav-links">
+    <li><a href="#knowing-myself">Self</a></li>
+    <li><a href="#knowing-world">World</a></li>
+    <li><a href="#taking-action">Action</a></li>
+    <li><a href="#reflecting-planning">Planning</a></li>
+  </ul>
+</nav>
+
+<!-- ============================
+     HERO
+============================= -->
+<section id="hero">
+  <div class="hero-bg-circle"></div>
+  <div class="hero-bg-circle"></div>
+  <div class="hero-inner">
+    <div class="animate-fadeup">
+      <p class="hero-label">Career Fitness Portfolio · Year 3 · 2024–2025</p>
+      <h1 class="hero-name">Hoang<br>Nhu Quynh</h1>
+      <p class="hero-name-sub">A Journey Toward Internal Communication</p>
+      <blockquote class="hero-quote">
+        "My career direction became clearer the moment I stopped asking <em>'What job fits me?'</em> and started asking <em>'What value can I create?'</em>"
+      </blockquote>
+      <div class="hero-tags">
+        <span class="tag tag-sage">INFJ · The Advocate</span>
+        <span class="tag tag-terra">Holland SAE</span>
+        <span class="tag tag-dark">ULIS – VNU Hanoi</span>
+        <span class="tag tag-dark">English Language & Culture</span>
+      </div>
+      <a href="#knowing-myself" class="hero-cta">Explore Portfolio ↓</a>
+    </div>
+    <div class="hero-stats animate-fadeup delay-2">
+      <div class="hero-stat">
+        <div class="hero-stat-num">3.93<span>/4.0</span></div>
+        <div class="hero-stat-label">GPA Semester 1, Year 3 — Outstanding Student Award</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">1,200<span>+</span></div>
+        <div class="hero-stat-label">Podcast views — Lặng community, co-founded 2024</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">50<span>+</span></div>
+        <div class="hero-stat-label">Client consultations at ISC Education (part-time)</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">75<span>%</span></div>
+        <div class="hero-stat-label">Profile fit score vs. IC Executive role requirements</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     PART 1 — KNOWING MYSELF
+============================= -->
+<section id="knowing-myself">
+  <div class="container">
+    <span class="section-eyebrow">Part One</span>
+    <h2 class="section-title">Knowing <em>Myself</em></h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">Before deciding where I was going, I needed to understand who I already am — my Values, Interests, Personality, and Skills (VIPS). This part documents that process, honestly.</p>
+
+    <!-- VIPS -->
+    <div class="vips-grid">
+      <div class="vips-card">
+        <div class="vips-card-icon">💎</div>
+        <div class="vips-card-title">Values</div>
+        <div class="vips-card-text">Connection · Service · Growth · Purpose · Self-discipline. Not chosen from a list — extracted from what I actually do when no one is watching.</div>
+        <div class="vips-card-letter">V</div>
+      </div>
+      <div class="vips-card">
+        <div class="vips-card-icon">🎨</div>
+        <div class="vips-card-title">Interests</div>
+        <div class="vips-card-text">Design, people, events, storytelling. I am drawn to work that combines visual communication with genuine human connection.</div>
+        <div class="vips-card-letter">I</div>
+      </div>
+      <div class="vips-card">
+        <div class="vips-card-icon">🧭</div>
+        <div class="vips-card-title">Personality</div>
+        <div class="vips-card-text">MBTI INFJ — The Advocate. Holland SAE — Social, Artistic, Enterprising. Two independent frameworks, one consistent portrait.</div>
+        <div class="vips-card-letter">P</div>
+      </div>
+      <div class="vips-card">
+        <div class="vips-card-icon">⚡</div>
+        <div class="vips-card-title">Skills</div>
+        <div class="vips-card-text">Professional English, writing & editing, communication, visual design. Proven — not claimed. Backed by certifications and real output.</div>
+        <div class="vips-card-letter">S</div>
+      </div>
+    </div>
+
+    <!-- EVIDENCE -->
+    <span class="section-eyebrow" style="margin-top: 60px; display: block;">Evidence Wall — What I Have Done</span>
+    <h3 style="font-family: var(--font-display); font-size: 26px; margin-bottom: 8px;">My Story in Numbers & Actions</h3>
+    <p style="font-size: 14px; color: var(--charcoal-light);">Each piece of evidence was not performed for this portfolio — it happened first, and is documented here.</p>
+    <div class="evidence-grid">
+      <div class="evidence-card">
+        <div class="evidence-card-meta">Academic Excellence</div>
+        <div class="evidence-card-title">Outstanding Student of the Year</div>
+        <div class="evidence-card-text">Awarded by ULIS–VNU Hanoi for academic year 2024–2025. Consistently scored A+ across core courses.</div>
+        <div class="evidence-card-stat">3.93 <span style="font-size:14px; color: var(--charcoal-light);">/ 4.0</span></div>
+        <div class="evidence-card-stat-label">Semester 1, Year 3 GPA</div>
+        <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px;">
+          <span class="tag tag-sage">Self-discipline</span>
+          <span class="tag tag-dark">Growth</span>
+        </div>
+      </div>
+      <div class="evidence-card">
+        <div class="evidence-card-meta">Community Building</div>
+        <div class="evidence-card-title">Co-founder — Lặng Mental Health Page</div>
+        <div class="evidence-card-text">Co-founded ULIS's mental health community (formerly "Từng Bước Dịu Êm"). Designed visual identity, wrote podcast scripts, produced 2+ episodes. Built a safe space for 100+ students.</div>
+        <div class="evidence-card-stat">1,200 <span style="font-size:14px; color: var(--charcoal-light);">views</span></div>
+        <div class="evidence-card-stat-label">Podcast #1 "Lắng Nghe Cơ Thể" — organic reach</div>
+        <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px;">
+          <span class="tag tag-terra">Content Creation</span>
+          <span class="tag tag-sage">Community</span>
+        </div>
+      </div>
+      <div class="evidence-card">
+        <div class="evidence-card-meta">Professional Communication</div>
+        <div class="evidence-card-title">Part-time Consultant — ISC Education</div>
+        <div class="evidence-card-text">Provided study abroad consultation in a corporate environment. Developed active listening, stakeholder management, and client-facing communication across 50+ individual sessions.</div>
+        <div class="evidence-card-stat">50+ <span style="font-size:14px; color: var(--charcoal-light);">consultations</span></div>
+        <div class="evidence-card-stat-label">Client-facing communication experience</div>
+        <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px;">
+          <span class="tag tag-sage">Stakeholder Mgmt</span>
+          <span class="tag tag-dark">Empathy</span>
+        </div>
+      </div>
+      <div class="evidence-card">
+        <div class="evidence-card-meta">Campaign Communication</div>
+        <div class="evidence-card-title">Campaign Ambassador — Tháng Ba Biên Giới 2026</div>
+        <div class="evidence-card-text">Represented campaign messaging to public audiences across online and offline channels. Coordinated with team for consistent messaging. This was the clearest moment I saw what IC professionals do.</div>
+        <div class="evidence-card-stat" style="font-size: 16px;">Omnichannel</div>
+        <div class="evidence-card-stat-label">Campaign messaging · Brand ambassador · Cross-team coordination</div>
+        <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px;">
+          <span class="tag tag-terra">Campaign Comms</span>
+          <span class="tag tag-sage">Connection</span>
+        </div>
+      </div>
+      <div class="evidence-card">
+        <div class="evidence-card-meta">Public Speaking</div>
+        <div class="evidence-card-title">Speech Competition Finalist</div>
+        <div class="evidence-card-text">1st Place — District Level English Speech Competition (2019–2020). 3rd Place — Provincial Level. Demonstrates professional English delivery and audience engagement under pressure.</div>
+        <div class="evidence-card-stat">1st &amp; 3rd</div>
+        <div class="evidence-card-stat-label">District &amp; Provincial Level · English Speech</div>
+        <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px;">
+          <span class="tag tag-dark">Professional English</span>
+          <span class="tag tag-sage">Confidence</span>
+        </div>
+      </div>
+      <div class="evidence-card">
+        <div class="evidence-card-meta">Creativity & Service</div>
+        <div class="evidence-card-title">Creativity Award + Volunteer Record</div>
+        <div class="evidence-card-text">Won Creativity Award at ULIS "Students &amp; Community Mental Health" Competition for communicating mental health awareness. Also a 4-time blood donor — service as a personal value, not a checkbox.</div>
+        <div class="evidence-card-stat" style="font-size: 16px;">Award + 4×</div>
+        <div class="evidence-card-stat-label">Innovation award · Blood donation record</div>
+        <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px;">
+          <span class="tag tag-terra">Purpose</span>
+          <span class="tag tag-sage">Service</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="skills-section">
+      <h3 style="font-family: var(--font-display); font-size: 26px; margin-bottom: 6px;">Skills Competency Map</h3>
+      <p style="font-size: 14px; color: var(--charcoal-light); margin-bottom: 0;">Based on SCANS Framework — honest self-rating with evidence behind every score.</p>
+      <div class="skills-grid">
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Professional English</span><span class="skill-score">5 / 5 — Certified</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width: 100%;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Communication</span><span class="skill-score">4 / 5 — Professional</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width: 80%;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Writing & Content Creation</span><span class="skill-score">4 / 5 — Professional</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width: 80%;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Teamwork & Collaboration</span><span class="skill-score">4 / 5 — Transferable</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width: 80%;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Research & Synthesis</span><span class="skill-score">4 / 5 — Transferable</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width: 80%;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Visual Design (Canva)</span><span class="skill-score">3 / 5 — Developing</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width: 60%; background: linear-gradient(90deg, var(--terra), var(--terra-mid));"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Digital & Tech Tools</span><span class="skill-score">2 / 5 — Building</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width: 40%; background: linear-gradient(90deg, var(--terra), var(--terra-mid));"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Analytics & Data Literacy</span><span class="skill-score">2 / 5 — In progress</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width: 40%; background: linear-gradient(90deg, var(--terra), var(--terra-mid));"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PERSONALITY -->
+    <div style="margin-top: 60px;">
+      <h3 style="font-family: var(--font-display); font-size: 26px; margin-bottom: 6px;">Personality Profile</h3>
+      <p style="font-size: 14px; color: var(--charcoal-light); margin-bottom: 0;">Two independent frameworks — both arrived at the same portrait.</p>
+      <div class="personality-grid">
+        <div class="personality-card">
+          <div class="personality-type">INF<span>J</span></div>
+          <div class="personality-label">MBTI · The Advocate — Myers-Briggs Type Indicator</div>
+          <div class="personality-traits">
+            <div class="trait"><div class="trait-letter">I</div><div class="trait-name">Introversion</div><div class="trait-desc">Process deeply before speaking. Communication becomes more deliberate, not less.</div></div>
+            <div class="trait"><div class="trait-letter">N</div><div class="trait-name">Intuition</div><div class="trait-desc">See patterns and meaning. Read between lines before anyone finishes speaking.</div></div>
+            <div class="trait"><div class="trait-letter">F</div><div class="trait-name">Feeling</div><div class="trait-desc">Decide by asking: how will this affect people? Empathy is a professional tool.</div></div>
+            <div class="trait"><div class="trait-letter">J</div><div class="trait-name">Judging</div><div class="trait-desc">Plan and follow through. Structure enables my best work.</div></div>
+          </div>
+        </div>
+        <div class="personality-card">
+          <div class="personality-type">S<span>A</span>E</div>
+          <div class="personality-label">Holland RIASEC · Social · Artistic · Enterprising</div>
+          <div class="personality-traits">
+            <div class="trait"><div class="trait-letter" style="color: var(--sage);">S</div><div class="trait-name" style="color: var(--sage);">Social</div><div class="trait-desc">Drawn to helping, connecting, understanding. Deepest satisfaction: making someone feel less alone.</div></div>
+            <div class="trait"><div class="trait-letter" style="color: var(--terra);">A</div><div class="trait-name" style="color: var(--terra);">Artistic</div><div class="trait-desc">Approach everything as craft. Design, writing, communication — how it is expressed matters.</div></div>
+            <div class="trait"><div class="trait-letter" style="color: var(--charcoal-mid);">E</div><div class="trait-name" style="color: var(--charcoal-mid);">Enterprising</div><div class="trait-desc">Drawn to influencing and making things happen. Co-founding Lặng from scratch was this in action.</div></div>
+            <div class="trait" style="background: var(--sage-light);">
+              <div style="font-size: 12px; color: var(--sage); font-weight: 600; line-height: 1.5;">IC specialists cluster in the SAE zone. This alignment is not accidental — it is evidence of fit.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REFLECTION -->
+    <div class="reflection-box">
+      <div class="reflection-label">Reflection — Part 1</div>
+      <p class="reflection-text">Part 1 taught me that <strong>career building begins with self-knowledge, not job listings.</strong> Before this course, I knew I was empathetic, creative, and people-driven — but knowing it vaguely and being able to <strong>name it, evidence it, and connect it to a specific direction</strong> are completely different things. The VIPS framework gave me a language for what I already felt. My values — Connection, Service, Purpose — are not personality quirks. They are <strong>career criteria</strong>. And the evidence wall reminded me that I have been building a professional identity for years without realising it. Every project, every volunteer hour, every consultation is proof of who I already am.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     PART 2 — KNOWING THE WORLD
+============================= -->
+<section id="knowing-world">
+  <div class="container">
+    <span class="section-eyebrow">Part Two</span>
+    <h2 class="section-title">Knowing <em>The World</em></h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">Internal Communication was not a random choice. It was a logical conclusion drawn from understanding who I am and researching where that person belongs professionally.</p>
+
+    <div class="ic-stats">
+      <div class="ic-stat">
+        <div class="ic-stat-num">85%</div>
+        <div class="ic-stat-label">of employees feel disengaged due to poor internal communication</div>
+        <div class="ic-stat-source">Gallup, 2023</div>
+      </div>
+      <div class="ic-stat">
+        <div class="ic-stat-num">3.5×</div>
+        <div class="ic-stat-label">more revenue for companies with effective IC strategies</div>
+        <div class="ic-stat-source">Towers Watson, 2022</div>
+      </div>
+      <div class="ic-stat">
+        <div class="ic-stat-num">72%</div>
+        <div class="ic-stat-label">of employees want more frequent, meaningful updates from leadership</div>
+        <div class="ic-stat-source">Vouch.com, 2025</div>
+      </div>
+    </div>
+
+    <!-- TRENDS -->
+    <h3 style="font-family: var(--font-display); font-size: 24px; margin-bottom: 24px;">5 Trends Shaping IC Right Now</h3>
+    <div class="trends-grid">
+      <div class="trend-card"><div class="trend-icon">📱</div><div><div class="trend-title">Digital-First Communication</div><div class="trend-text">Slack, Teams, and mobile-first platforms replacing email. IC professionals now need digital content strategy skills alongside traditional writing.</div></div></div>
+      <div class="trend-card"><div class="trend-icon">🤖</div><div><div class="trend-title">AI-Assisted Content</div><div class="trend-text">AI tools adopted for drafting and personalisation. Human judgment, empathy, and editorial oversight remain irreplaceable — but AI literacy is now baseline.</div></div></div>
+      <div class="trend-card"><div class="trend-icon">🧠</div><div><div class="trend-title">Culture & Wellbeing Comms</div><div class="trend-text">Post-pandemic, employees expect organisations to communicate about mental health, belonging, and purpose — not just operational updates.</div></div></div>
+      <div class="trend-card"><div class="trend-icon">🌏</div><div><div class="trend-title">Multilingual & Cross-Cultural IC</div><div class="trend-text">Vietnam hosts 600+ MNC regional offices. English-proficient local talent with cultural fluency is in short supply — a genuine opportunity.</div></div></div>
+    </div>
+
+    <!-- CAREER PATH -->
+    <div class="career-path">
+      <div class="career-path-title">IC Career Path — Intern to Director</div>
+      <div class="path-steps">
+        <div class="path-step current">
+          <div class="path-time">0–1 year · <strong style="color: var(--terra);">My immediate target</strong></div>
+          <div class="path-role">IC Intern / Communications Assistant</div>
+          <div class="path-desc">Entry point into the field. Learn the tools, channels, and how organisational communication works in practice.</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;"><span class="tag tag-terra">Content writing</span><span class="tag tag-terra">Intranet updates</span><span class="tag tag-terra">Newsletter support</span></div>
+        </div>
+        <div class="path-step">
+          <div class="path-time">1–3 years</div>
+          <div class="path-role">IC Executive / Specialist</div>
+          <div class="path-desc">Own channels and campaigns independently. Write for senior leadership. Build and manage editorial calendars.</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;"><span class="tag tag-dark">Leadership messaging</span><span class="tag tag-dark">Campaign execution</span><span class="tag tag-dark">Employee surveys</span></div>
+        </div>
+        <div class="path-step">
+          <div class="path-time">3–7 years</div>
+          <div class="path-role">IC Manager</div>
+          <div class="path-desc">Lead the IC function, manage a small team, partner with HR and leadership on communication strategy.</div>
+        </div>
+        <div class="path-step">
+          <div class="path-time">7+ years</div>
+          <div class="path-role">Head of IC / Director of Communications</div>
+          <div class="path-desc">Drive org-wide communication strategy at executive level. C-suite partner accountable for employee engagement.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FIT TABLE -->
+    <h3 style="font-family: var(--font-display); font-size: 24px; margin-bottom: 8px;">Profile Fit — Me vs IC Role</h3>
+    <p style="font-size: 14px; color: var(--charcoal-light); margin-bottom: 0;">Honest, evidence-based assessment. ✓ Strong fit · ~ Developing · △ Gap to build</p>
+    <table class="fit-table">
+      <thead>
+        <tr><th>IC Requires</th><th>What I Bring</th><th>Fit</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Bachelor's in English / Comms / related field</td><td>English Language & Culture, ULIS — GPA 3.93 Sem 1 Yr 3</td><td><span class="fit-check">✓</span></td></tr>
+        <tr><td>Professional English — written and spoken</td><td>Speech competition finalist · MOS Word 920 · C1 level</td><td><span class="fit-check">✓</span></td></tr>
+        <tr><td>Strong writing, editing, tone control</td><td>Lặng content creator · Academic writing · 10 group presentation scripts</td><td><span class="fit-check">✓</span></td></tr>
+        <tr><td>Empathy & stakeholder management</td><td>INFJ personality · ISC consultant (active listening) · Lặng mental health focus</td><td><span class="fit-check">✓</span></td></tr>
+        <tr><td>Digital tools — MS Office, Canva, email platforms</td><td>MOS Excel 1000 · PPT 950 · Word 920 · Canva · Notion</td><td><span class="fit-check">✓</span></td></tr>
+        <tr><td>Teamwork — cross-functional collaboration</td><td>Co-founding Lặng · 10 group presentations · Volunteer campaigns</td><td><span class="fit-check">✓</span></td></tr>
+        <tr><td>Analytics — measuring communication effectiveness</td><td>Limited experience → actively developing; tracked Lặng post engagement</td><td><span class="fit-partial">~</span></td></tr>
+        <tr><td>IC-specific tools — intranet, corporate email systems</td><td>No direct experience yet → to develop in internship/first role</td><td><span class="fit-gap">△</span></td></tr>
+        <tr><td colspan="2" style="font-weight: 600; color: var(--charcoal);">Overall Profile Fit — 6/8 criteria met · 1 developing · 1 gap</td><td><span class="fit-score">75%</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="reflection-box">
+      <div class="reflection-label">Reflection — Part 2</div>
+      <p class="reflection-text">Researching the IC industry revealed that <strong>my decision was not just a feeling — it was well-founded.</strong> The Vietnam market creates a genuine window for English-proficient graduates with communication instincts, precisely because local talent with both language fluency and IC sensibility is still scarce. What changed my thinking most was the profile fit analysis: 75% is not a reason for hesitation. It is a <strong>foundation to build on deliberately</strong>. The gaps — analytics literacy and IC-specific tools — are specific and addressable. More importantly, the core traits that make IC professionals effective — empathy, writing, the ability to make people feel informed and valued — are not things that can be taught from scratch. I have them. The tools are learnable.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     PART 3 — TAKING ACTION
+============================= -->
+<section id="taking-action">
+  <div class="container">
+    <span class="section-eyebrow">Part Three</span>
+    <h2 class="section-title"><em>Taking</em> Action</h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">Research, documents, and outreach — translating self-knowledge and world knowledge into concrete steps, real applications, and a clear job search strategy.</p>
+
+    <div class="action-layout" style="margin-top: 48px;">
+      <!-- RESUME -->
+      <div>
+        <div class="resume-section">
+          <div class="resume-name">Hoang Nhu Quynh</div>
+          <div class="resume-tagline">Internal Communication · Content Creator · ULIS–VNU Hanoi</div>
+
+          <div class="resume-h">Objective</div>
+          <p style="font-size: 13px; color: var(--charcoal-mid); line-height: 1.75; margin-bottom: 4px;">Final-year English Language & Culture student at ULIS seeking an Internal Communication role to apply proven writing, empathy, and creative communication skills in building an engaging workplace culture. Expected graduation: 2027.</p>
+
+          <div class="resume-h">Education</div>
+          <div class="resume-item">
+            <div class="resume-item-header">
+              <div class="resume-item-title">University of Languages & International Studies, VNU</div>
+              <div class="resume-item-date">2023–2027</div>
+            </div>
+            <div class="resume-item-sub">Bachelor of Arts — English Language & Culture</div>
+            <div style="font-size: 12px; color: var(--charcoal-mid);">GPA: 3.82 / 4.0 cumulative · <strong style="color: var(--sage);">3.93 / 4.0 Semester 1, Year 3</strong> · Outstanding Student Award 2024–2025</div>
+          </div>
+
+          <div class="resume-h">Experience & Activities</div>
+          <div class="resume-item">
+            <div class="resume-item-header">
+              <div class="resume-item-title">Consultant (Part-time)</div>
+              <div class="resume-item-date">2024–Present</div>
+            </div>
+            <div class="resume-item-sub">ISC Education, Hanoi</div>
+            <ul class="resume-item-bullets">
+              <li>Provided study abroad consultation to prospective students and families in a professional corporate environment</li>
+              <li>Developed active listening and client-facing communication skills across 50+ consultations</li>
+              <li>Communicated complex information clearly and empathetically to diverse audiences</li>
+            </ul>
+          </div>
+          <div class="resume-item">
+            <div class="resume-item-header">
+              <div class="resume-item-title">Co-founder & Content Creator</div>
+              <div class="resume-item-date">2024–Present</div>
+            </div>
+            <div class="resume-item-sub">Lặng (formerly Từng Bước Dịu Êm) — ULIS Mental Health Community</div>
+            <ul class="resume-item-bullets">
+              <li>Co-founded and managed a Facebook community page for ULIS student mental health — designed visual identity, produced podcast content</li>
+              <li>Podcast Episode 1 "Lắng Nghe Cơ Thể" reached <strong>1,200 views</strong> and 33 comments organically</li>
+              <li>Created 10+ communication materials (posts, visuals, podcast scripts) reaching 100+ community members</li>
+            </ul>
+          </div>
+          <div class="resume-item">
+            <div class="resume-item-header">
+              <div class="resume-item-title">Campaign Ambassador</div>
+              <div class="resume-item-date">2025–2026</div>
+            </div>
+            <div class="resume-item-sub">Tháng Ba Biên Giới Campaign — Ước Mơ Vùng Biển</div>
+            <ul class="resume-item-bullets">
+              <li>Represented campaign messaging to public audiences through 1-on-1 and group communication</li>
+              <li>Coordinated with team to ensure consistent messaging across all touchpoints</li>
+            </ul>
+          </div>
+          <div class="resume-item">
+            <div class="resume-item-header">
+              <div class="resume-item-title">Award Winner — Innovation & Creativity</div>
+              <div class="resume-item-date">2024</div>
+            </div>
+            <div class="resume-item-sub">ULIS "Students and Community Mental Health" Competition</div>
+            <ul class="resume-item-bullets">
+              <li>Received Creativity Award for project communicating mental health awareness to student community</li>
+            </ul>
+          </div>
+
+          <div class="resume-h">Certifications</div>
+          <div class="resume-certs">
+            <div class="cert-badge"><span class="cert-badge-score">1000</span>MOS Excel</div>
+            <div class="cert-badge"><span class="cert-badge-score">950</span>MOS PowerPoint</div>
+            <div class="cert-badge"><span class="cert-badge-score">920</span>MOS Word</div>
+          </div>
+
+          <div class="resume-h" style="margin-top: 16px;">Languages</div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <span class="tag tag-sage">English — C1/Professional</span>
+            <span class="tag tag-dark">Vietnamese — Native</span>
+            <span class="tag tag-dark">Chinese — Basic</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TARGET EMPLOYER + COVER LETTER -->
+      <div>
+        <div class="employer-card">
+          <div class="employer-name">Savills Vietnam</div>
+          <div class="employer-sub">Global real estate services · MNC · Hanoi Office · Target Employer</div>
+          <p style="font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.7;">Largest property consultancy in Vietnam. Part of global Savills network across 70+ countries. Entrepreneurial culture, strong professional development, internship program for Foreign Languages majors 3x/year.</p>
+          <div class="employer-why">
+            <div style="font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--terra-mid); margin-bottom: 14px;">Why Savills Fits Me</div>
+            <div class="why-item"><div class="why-icon">🌐</div><div class="why-text"><strong>MNC Environment</strong> — International culture, English-first workplace matches my language strength and cross-cultural instinct.</div></div>
+            <div class="why-item"><div class="why-icon">🤝</div><div class="why-text"><strong>People-Centered IC Role</strong> — Focus on employee engagement and culture is directly aligned with my values of Connection and Service.</div></div>
+            <div class="why-item"><div class="why-icon">🚀</div><div class="why-text"><strong>Graduate Program</strong> — Accepts Foreign Languages majors, requires excellent English + Vietnamese. This is the entry point designed for someone like me.</div></div>
+          </div>
+        </div>
+
+        <div class="cover-letter-preview">
+          <div class="cl-label">Cover Letter — Excerpt</div>
+          <p class="cl-text">I am not applying for this role because it is available. I am applying because Internal Communication — the work of making employees feel <em>informed, included, and valued</em> — is the direction my entire career journey has been pointing toward.</p>
+          <br>
+          <p class="cl-text">I understand that IC is not just about sending announcements. It is about <em>crafting messages that people actually want to read</em>, through channels they actually use. What I bring beyond skills is purpose. I have spent three years studying language, building communities, and learning how communication either connects people or leaves them behind.</p>
+          <div style="margin-top: 16px; font-size: 12px; color: var(--charcoal-light);">— Hoang Nhu Quynh, to Savills Vietnam · April 25, 2026</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reflection-box" style="margin-top: 60px;">
+      <div class="reflection-label">Reflection — Part 3</div>
+      <p class="reflection-text">The biggest shift in Part 3 was realising that <strong>job searching is not passive — it is purposeful and personal.</strong> Writing the cover letter forced me to articulate why I want this specific field, not just any field that matches my degree. The resume revision also taught me something: the same experience, framed differently, tells a completely different story. Lặng is not "community volunteer work." It is <strong>"co-founded a content platform that reached 1,200 people."</strong> That reframe is not spin — it is accuracy. I had been underselling what I had already done.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     PART 4 — REFLECTING & PLANNING
+============================= -->
+<section id="reflecting-planning">
+  <div class="container">
+    <span class="section-eyebrow">Part Four</span>
+    <h2 class="section-title">Reflecting <em>&</em> Planning</h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">Three mindset shifts, an honest gap assessment, a 70% career readiness score, and a specific roadmap from now to 2031.</p>
+
+    <!-- MINDSET SHIFTS -->
+    <h3 style="font-family: var(--font-display); font-size: 26px; margin: 40px 0 24px;">3 Biggest Mindset Shifts</h3>
+    <div class="mindset-shifts">
+      <div class="shift-card">
+        <div class="shift-num">1</div>
+        <div class="shift-before">Before → Career "happens" after graduation</div>
+        <div class="shift-after">After → Career is something I actively build now</div>
+        <div class="shift-title">Taking my future seriously — not eventually, but now</div>
+        <div class="shift-text">Every semester, every experience, every decision is already part of the career I am building. ISC Education is not just a part-time job. Lặng is not just a side project. This portfolio is not just an assignment. They are evidence of who I already am professionally.</div>
+      </div>
+      <div class="shift-card">
+        <div class="shift-num">2</div>
+        <div class="shift-before">Before → I know myself generally</div>
+        <div class="shift-after">After → I know myself with evidence</div>
+        <div class="shift-title">INFJ, SAE, Values — self-knowledge became actionable</div>
+        <div class="shift-text">I always knew I was empathetic and creative. But knowing it vaguely and being able to name it, evidence it, and connect it to a specific career direction are completely different things. My deepest motivations are not personality quirks — they are career criteria.</div>
+      </div>
+      <div class="shift-card">
+        <div class="shift-num">3</div>
+        <div class="shift-before">Before → Resume = list of things I did</div>
+        <div class="shift-after">After → Resume = story of who I am</div>
+        <div class="shift-title">A professional document should have a point of view</div>
+        <div class="shift-text">My original CV listed activities. The CV in this portfolio tells a story — every experience is framed around what it reveals about my communication skills and values. Lặng is not "community volunteer." It is "co-founded a platform that reached 1,200 people."</div>
+      </div>
+    </div>
+
+    <!-- CAREER READINESS -->
+    <h3 style="font-family: var(--font-display); font-size: 26px; margin: 60px 0 24px;">Career Readiness Assessment</h3>
+    <div class="readiness-grid">
+      <div class="readiness-item">
+        <div class="readiness-header"><span class="readiness-name">Self-Knowledge</span><span class="readiness-score full">5/5</span></div>
+        <div class="readiness-bar"><div class="readiness-fill fill-full" style="width: 100%;"></div></div>
+      </div>
+      <div class="readiness-item">
+        <div class="readiness-header"><span class="readiness-name">Career Direction</span><span class="readiness-score full">5/5</span></div>
+        <div class="readiness-bar"><div class="readiness-fill fill-full" style="width: 100%;"></div></div>
+      </div>
+      <div class="readiness-item">
+        <div class="readiness-header"><span class="readiness-name">Written Communication</span><span class="readiness-score full">5/5</span></div>
+        <div class="readiness-bar"><div class="readiness-fill fill-full" style="width: 100%;"></div></div>
+      </div>
+      <div class="readiness-item">
+        <div class="readiness-header"><span class="readiness-name">Professional Documents</span><span class="readiness-score partial">4/5</span></div>
+        <div class="readiness-bar"><div class="readiness-fill fill-partial" style="width: 80%;"></div></div>
+      </div>
+      <div class="readiness-item">
+        <div class="readiness-header"><span class="readiness-name">Industry Knowledge (IC)</span><span class="readiness-score partial">4/5</span></div>
+        <div class="readiness-bar"><div class="readiness-fill fill-partial" style="width: 80%;"></div></div>
+      </div>
+      <div class="readiness-item">
+        <div class="readiness-header"><span class="readiness-name">Work Experience</span><span class="readiness-score partial">3/5</span></div>
+        <div class="readiness-bar"><div class="readiness-fill fill-partial" style="width: 60%;"></div></div>
+      </div>
+      <div class="readiness-item">
+        <div class="readiness-header"><span class="readiness-name">Professional Network</span><span class="readiness-score gap">2/4</span></div>
+        <div class="readiness-bar"><div class="readiness-fill fill-gap" style="width: 50%;"></div></div>
+      </div>
+      <div class="readiness-item">
+        <div class="readiness-header"><span class="readiness-name">IC Digital Tools</span><span class="readiness-score gap">2/4</span></div>
+        <div class="readiness-bar"><div class="readiness-fill fill-gap" style="width: 50%;"></div></div>
+      </div>
+    </div>
+    <div class="readiness-total">
+      <div>
+        <div class="readiness-total-label">Overall Career Readiness — End of ENG3098</div>
+        <div class="readiness-total-sub">A foundation to build on, not a reason to hesitate.</div>
+      </div>
+      <div>
+        <div class="readiness-total-score">70%</div>
+        <div style="font-size: 12px; opacity: 0.5; text-align: right;">ready</div>
+      </div>
+    </div>
+
+    <!-- ROADMAP -->
+    <div class="roadmap">
+      <div class="roadmap-title">Action Roadmap — 2026 to 2031</div>
+      <div class="roadmap-items">
+        <div class="roadmap-item">
+          <div class="roadmap-time">May–Aug 2026</div>
+          <div>
+            <div class="roadmap-content-title">Complete & Publish This Portfolio <span class="status-badge status-now">Doing now</span></div>
+            <div class="roadmap-content-text">Finalise all pages, record Spotify podcast (2 episodes), publish flipbook on Issuu or Canva. Share link on LinkedIn.</div>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-time">June 2026</div>
+          <div>
+            <div class="roadmap-content-title">Build Active LinkedIn Profile <span class="status-badge status-now">In progress</span></div>
+            <div class="roadmap-content-text">Publish complete profile with Lặng, ISC, portfolio link. Connect with 10 IC professionals in Vietnam. Post 1× per month on communication and career.</div>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-time">Sem 2 Yr 3</div>
+          <div>
+            <div class="roadmap-content-title">Learn 2 IC Digital Tools <span class="status-badge status-next">Next</span></div>
+            <div class="roadmap-content-text">Mailchimp — create 1 practice newsletter. Notion editorial calendar — manage Lặng content schedule. Document as portfolio evidence.</div>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-time">Early 2027</div>
+          <div>
+            <div class="roadmap-content-title">Apply for IC Internship — Savills Vietnam <span class="status-badge status-target">Target</span></div>
+            <div class="roadmap-content-text">Submit tailored CV + cover letter + portfolio link. Apply to 3–5 target companies. Track in Notion.</div>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-time">2027–2029</div>
+          <div>
+            <div class="roadmap-content-title">Build 2 Years Real IC Experience</div>
+            <div class="roadmap-content-text">Own communication channels. Write for leadership. Build IC portfolio of real work — campaigns, newsletters, town halls. Develop data literacy on the job.</div>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-time">2029</div>
+          <div>
+            <div class="roadmap-content-title">Apply for MA Communications — NUS / NTU Singapore</div>
+            <div class="roadmap-content-text">Submit with 2 years IC experience + IELTS 7.0+ + academic references. Apply for ASEAN Communications Postgraduate Scholarship (full tuition waiver available).</div>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-time">2031+</div>
+          <div>
+            <div class="roadmap-content-title">IC Manager Level — With Full Credentials</div>
+            <div class="roadmap-content-text">4 years experience + MA Communications = IC Manager candidate. Target: lead IC function at MNC in Vietnam or regionally. The English major gap is fully, deliberately closed.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reflection-box">
+      <div class="reflection-label">Reflection — Part 4</div>
+      <p class="reflection-text">The most honest thing I can say at the end of this portfolio is that <strong>I entered this course knowing I wanted to do something with language and people, and I leave it knowing exactly what, why, and how.</strong> That clarity did not come from inspiration — it came from doing the work: evidencing values, researching industries, comparing options, stress-testing gaps. The roadmap I have built is not optimistic thinking. It is a sequence of specific, achievable steps that closes the credential gap deliberately. 70% career readiness at Year 3 is not a failure. <strong>It is a foundation.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     CLOSING SNAPSHOT
+============================= -->
+<section id="closing">
+  <div class="container-narrow" style="position: relative; z-index: 1;">
+    <div class="closing-eyebrow">One-Sentence Career Snapshot</div>
+    <blockquote class="closing-quote">
+      "I am an English-trained communicator with a proven track record of building communities, creating content that reaches people, and approaching every message with empathy, intention, and craft — building a career in Internal Communication where all of this is not just useful, <em>but required.</em>"
+    </blockquote>
+    <div class="closing-name"><strong>Hoang Nhu Quynh</strong> · English Language & Culture · ULIS–VNU Hanoi · Class of 2027</div>
+  </div>
+</section>
+
+<script>
+  // Animate skill bars on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.width = entry.target.dataset.width;
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.skill-fill, .readiness-fill').forEach(el => {
+    const currentWidth = el.style.width;
+    el.dataset.width = currentWidth;
+    el.style.width = '0';
+    el.style.transition = 'width 1.2s cubic-bezier(0.4, 0, 0.2, 1)';
+    observer.observe(el);
+  });
+
+  // Smooth nav highlighting
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      if (window.scrollY >= section.offsetTop - 100) current = section.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--terra)' : '';
+    });
+  });
+</script>
+</body>
+</html>
